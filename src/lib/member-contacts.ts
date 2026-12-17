@@ -30,6 +30,14 @@ export const MEMBER_CONTACTS: Record<string, MemberContact> = {
     email: "tsengel@negdi.mn",
     position: { mn: "Үйл ажиллагаа хариуцсан захирал", en: "COO" },
   },
+  // KHATANBAATAR Lochinjalbuu
+  EEBBB1CC: { phone: "+97699098543" },
+  // MUNKHBOLD Sukhbaatar
+  B63E1B70: { phone: "+97699113052" },
+  // NYAMJAV Dorjnyam
+  "4BFC1B07": { phone: "+97690900560" },
+  // OTGONJARGAL Javzan
+  B1EACACF: { phone: "+97699196272" },
 };
 
 /** +97699110013 → +976 9911 0013 */
