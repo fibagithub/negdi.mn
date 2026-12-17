@@ -2,9 +2,10 @@ import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useLang } from "@/lib/language-context";
 import { useTeamMembers, TeamMember } from "@/hooks/useTeamMembers";
-import { Plus, Pencil, Trash2, Eye, EyeOff, X, Upload } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, X, Upload, QrCode } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import RichTextEditor from "./RichTextEditor";
+import MemberQrDialog from "./MemberQrDialog";
 
 interface FormData {
   name: string;
@@ -28,6 +29,7 @@ export default function AdminTeam() {
   const [form, setForm] = useState<FormData>(emptyForm);
   const [showForm, setShowForm] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [qrMember, setQrMember] = useState<TeamMember | null>(null);
 
   const openNew = () => { setEditing(null); setForm(emptyForm); setShowForm(true); };
 
@@ -77,6 +79,8 @@ export default function AdminTeam() {
           <Plus className="w-4 h-4" /> {lang === "mn" ? "Нэмэх" : "Add"}
         </button>
       </div>
+
+      {qrMember && <MemberQrDialog member={qrMember} onClose={() => setQrMember(null)} />}
 
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/20 p-4">
@@ -162,6 +166,7 @@ export default function AdminTeam() {
                 </button>
               </div>
               <div className="flex items-center gap-1">
+                <button onClick={() => setQrMember(m)} title="QR" className="p-1 rounded hover:bg-muted text-primary"><QrCode className="w-3.5 h-3.5" /></button>
                 <button onClick={() => openEdit(m)} className="p-1 rounded hover:bg-muted"><Pencil className="w-3.5 h-3.5" /></button>
                 <button onClick={() => handleDelete(m.id)} className="p-1 rounded hover:bg-destructive/10 text-destructive"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>
